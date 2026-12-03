@@ -360,6 +360,27 @@
     return { text: out, clip: truncated ? clip.box : null };
   }
 
+  // ---- Is this reading text, or app UI? ---------------------------------------
+  // Inside an article (blog post, news story, a post marked role=article) we are
+  // generous. Everywhere else a block must read like prose: real sentences, not
+  // card titles, job titles, "12 mutual connections" or section headings.
+
+  const ARTICLE = 'article,[role=article],[itemprop=articleBody],[itemprop=reviewBody]';
+  const ARTICLE_PAGE = !!document.querySelector('meta[property="og:type"][content="article"]');
+
+  function isReadingText(el, flat, head) {
+    const inArticle = ARTICLE_PAGE || !!el.closest(ARTICLE);
+    if (head) return inArticle && /\p{L}/u.test(flat);
+    const words = flat.split(' ').filter((w) => /\p{L}/u.test(w)).length;
+    // "Founder @ X | B.Sc. Robotics · Berlin": a list of fields, not a sentence.
+    const fields = (flat.match(/\s[|·•]\s/g) || []).length;
+    if (fields && words < 25) return false;
+    if (inArticle) return el.tagName === 'DIV' ? flat.length >= 30 && words >= 5 : flat.length >= 25 && words >= 4;
+    // A sentence ends after a real word ("wurden.", "today!"), not an abbreviation ("B.Sc.").
+    const sentence = /\p{Ll}{3}[.!?…]["”’)]?(\s|$)/u.test(flat);
+    return (words >= 8 && sentence) || words >= 20;
+  }
+
   // Read phase: text and layout values for every queued element at once.
   function measure(el) {
     if (!el.isConnected || el.dataset.cs) return null;
@@ -370,10 +391,7 @@
     const tag = el.tagName;
     const head = /^H\d$/.test(tag);
     const user = !!PROFILE || (tag === 'DIV' && el.matches(USER_TEXT));
-    const n = flat.split(' ').length;
-    const ok = head || user ? /\p{L}/u.test(flat)
-      : tag === 'DIV' ? flat.length >= 30 && n >= 5
-      : flat.length >= 25 && n >= 4;
+    const ok = user ? /\p{L}/u.test(flat) : isReadingText(el, flat, head);
     if (!ok) { seen.delete(el); return null; } // may grow later
     const paras = raw.split(/\n\s*\n/)
       .map((p) => p.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean))
