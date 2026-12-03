@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>promo tile</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0b0b0e;color:#f4f4f5;display:flex;align-items:center}
+.code{font:500 var(--cs) ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.75;color:#d4d4d8}
+.code i{font-style:normal;color:#52525b;display:inline-block;width:2.2ch;text-align:right;margin-right:1.6ch}
+.kw{color:#c084fc}.neg{color:#f472b6}.num{color:#fbbf24}
+.ind{display:inline-block;width:2ch}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:750;letter-spacing:-.02em}
+.brand span{font:700 1em ui-monospace,Menlo,monospace;color:#a78bfa}
+.tag{color:#a1a1aa}
+.bio b{color:#fff}.bio{color:#a1a1aa}
+</style>
+<body>
+<script>
+const big = new URLSearchParams(location.search).get('size') === 'large';
+const W = big ? 1400 : 440, H = big ? 560 : 280;
+document.documentElement.style.cssText = `width:${W}px;height:${H}px`;
+document.body.style.cssText = `width:${W}px;height:${H}px;padding:0 ${big ? 90 : 30}px;gap:${big ? 90 : 0}px`;
+const code = `<div class="code" style="--cs:${big ? 23 : 13.5}px">
+<div><i>1</i>Long paragraphs are hard,</div>
+<div><i>2</i><span class="ind"></span><span class="kw">because</span> attention slips</div>
+<div><i>3</i><span class="ind"></span><span class="ind"></span>halfway through a line.</div>
+<div><i>4</i>Code reads <span class="kw">and</span> you <span class="neg">never</span> miss</div>
+<div><i>5</i><span class="ind"></span>the one word that flips it.</div></div>`;
+const brand = `<div><div class="brand" style="font-size:${big ? 64 : 30}px"><span>{ }</span>codeshape</div>
+<p class="tag" style="font-size:${big ? 26 : 14}px;margin-top:${big ? 14 : 6}px">Read the web more easily with ADHD.</p>
+${big ? '<p class="bio" style="font-size:24px;margin-top:26px"><b>Co</b>de <b>sha</b>pe <b>o</b>r <b>Bio</b>nic <b>Read</b>ing, <b>yo</b>ur <b>ch</b>oice.</p>' : ''}</div>`;
+document.body.innerHTML = big ? brand + code
+  : `<div style="display:flex;flex-direction:column;gap:18px">${brand}${code}</div>`;
+</script>
+</body>
