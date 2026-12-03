@@ -4,6 +4,8 @@
   line-height: 0 !important;
   list-style: none !important;
   text-indent: 0 !important;
+  -webkit-line-clamp: none !important;
+  max-height: none !important;
 }
 .cs-host > :not(.cs-panel) { display: none !important; }
 .cs-host::before, .cs-host::after { display: none !important; }

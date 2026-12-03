@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "codeshape",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read the web like code: every sentence becomes a statement, clauses indent, key words get syntax colors.",
   "permissions": ["storage"],
   "background": { "service_worker": "background.js" },

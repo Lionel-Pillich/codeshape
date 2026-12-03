@@ -6,6 +6,8 @@
   const SKIP = 'pre,code,textarea,input,select,button,script,style,svg,math,nav,[contenteditable=""],[contenteditable="true"],.cs-host';
   const BLOCKY = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,dd,dt,figcaption,div,ul,ol,table,pre,section,article,form';
 
+  const DIV_SKIP = 'a,label,header,footer,aside,[role=button],[role=link],[role=navigation],[role=menu],[role=menuitem],[role=tab],[role=tablist],[role=toolbar],[role=banner],[role=dialog],[role=listbox],[role=option],[aria-hidden=true]';
+
   const words = (s) => new Set(s.split(/\s+/));
   // Coordinating connectors: break the line, stay at the current depth.
   const COORD = words('and or but so yet nor however therefore thus und oder aber sondern denn also doch');
@@ -120,13 +122,17 @@
     if (!document.body) return;
     // Read everything first, then write, so the page is laid out only once.
     const jobs = [];
-    for (const el of document.body.querySelectorAll(SEL)) {
+    for (const el of document.body.querySelectorAll(SEL + ',div')) {
       if (jobs.length > 3000) break;
       if (el.closest(SKIP) || el.isContentEditable || el.querySelector(BLOCKY)) continue;
+      // Plain divs (X, Reddit, most web apps): only innermost text blocks, never UI controls.
+      const div = el.tagName === 'DIV';
+      if (div && el.closest(DIV_SKIP)) continue;
       if (!el.getClientRects().length) continue;
       const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
       const head = /^H\d$/.test(el.tagName);
-      if (head ? text.length < 2 : text.length < 30 || text.split(' ').length < 5) continue;
+      const minLen = div ? 40 : 30, minWords = div ? 7 : 5;
+      if (head ? text.length < 2 : text.length < minLen || text.split(' ').length < minWords) continue;
       const width = Math.max(26, Math.min(76, Math.floor(((el.clientWidth || 640) - 70) / 8)));
       jobs.push({ el, text, width });
     }
