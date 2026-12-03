@@ -250,6 +250,15 @@
   const DIV_CHROME = CHROME + ',[role=link]';
   // ...unless the site marks them as user-written text (posts, comments).
   const USER_TEXT = '[data-testid="tweetText"],[lang]:not(html):not(body)';
+  // Known places where people write: posts, messages and comments on big sites.
+  // These are always formatted, however short ("In SG now"), wherever they sit.
+  const SITE_TEXT = [
+    '[data-testid="tweetText"]',            // X posts
+    '.msg-s-event-listitem__body',          // LinkedIn messages
+    '.update-components-text',              // LinkedIn post text
+    '.comments-comment-item__main-content', // LinkedIn comments
+    '.comments-comment-item-content-body',  // LinkedIn comments (newer layout)
+  ].join(',');
   const USER_CHROME = 'nav,aside,[role=navigation],[role=complementary],[role=banner],[role=dialog],[aria-hidden=true]';
 
   // Sites whose posts we know exactly: there, only the posts are formatted, nothing else.
@@ -263,8 +272,10 @@
   function isContent(el) {
     const tag = el.tagName;
     if (!TEXT_TAGS.has(tag)) return false;
-    for (const c of el.children) if (BLOCK_TAGS.has(c.tagName)) return false;
     if (el.closest(SKIP) || el.isContentEditable) return false;
+    if (el.matches(SITE_TEXT)) return !el.closest('[aria-hidden=true]');
+    if (el.parentElement && el.parentElement.closest(SITE_TEXT)) return false; // handled as part of that block
+    for (const c of el.children) if (BLOCK_TAGS.has(c.tagName)) return false;
     if (PROFILE) return el.matches(PROFILE);
     const user = tag === 'DIV' && el.matches(USER_TEXT);
     if (el.closest(user ? USER_CHROME : tag === 'DIV' ? DIV_CHROME : CHROME)) return false;
@@ -313,6 +324,7 @@
   }
 
   function hiddenElement(e) {
+    if (e.tagName === 'BR') return false; // a line break has no size but is not hidden
     if (INVISIBLE_TAGS.has(e.tagName.toUpperCase())) return true;
     if (e.getAttribute('aria-hidden') === 'true') return true;
     const r = e.getBoundingClientRect();
@@ -390,7 +402,7 @@
     const flat = (clip ? el.textContent : raw).replace(/\s+/g, ' ').trim();
     const tag = el.tagName;
     const head = /^H\d$/.test(tag);
-    const user = !!PROFILE || (tag === 'DIV' && el.matches(USER_TEXT));
+    const user = !!PROFILE || el.matches(SITE_TEXT) || (tag === 'DIV' && el.matches(USER_TEXT));
     const ok = user ? /\p{L}/u.test(flat) : isReadingText(el, flat, head);
     if (!ok) { seen.delete(el); return null; } // may grow later
     const paras = raw.split(/\n\s*\n/)
