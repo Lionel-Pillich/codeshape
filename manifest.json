@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "codeshape",
+  "version": "0.1.0",
+  "description": "Read the web like code: every sentence becomes a statement, clauses indent, key words get syntax colors.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "codeshape (click to toggle)",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "toggle-codeshape": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Toggle codeshape"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

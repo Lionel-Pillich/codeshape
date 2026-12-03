@@ -1,0 +1,47 @@
+/* Host element: hide its original content but keep it in the DOM, so toggling off restores it exactly. */
+.cs-host {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  list-style: none !important;
+  text-indent: 0 !important;
+}
+.cs-host > :not(.cs-panel) { display: none !important; }
+.cs-host::before, .cs-host::after { display: none !important; }
+.cs-host::marker { content: '' !important; }
+
+.cs-panel, .cs-panel * { all: unset; }
+
+.cs-panel {
+  display: block !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  margin: 6px 0 !important;
+  padding: 8px 0 !important;
+  overflow-x: auto !important;
+  background: #0a0a0b !important;
+  border: 1px solid #1f1f23 !important;
+  border-radius: 8px !important;
+  color: #e4e4e7 !important;
+  font: 400 13.5px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important;
+  text-align: left !important;
+  letter-spacing: 0 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.cs-panel .cs-line { display: flex; white-space: pre; padding-right: 16px; }
+.cs-panel .cs-line:hover { background: #16161a; }
+.cs-panel .cs-ln {
+  flex: none; display: inline-block; width: 4ch; padding-right: 2.5ch;
+  text-align: right; color: #4b4b53; user-select: none; -webkit-user-select: none;
+}
+.cs-panel .cs-line:hover .cs-ln { color: #a1a1aa; }
+.cs-panel .cs-code { display: block; white-space: pre; }
+.cs-panel .cs-ind { display: inline-block; width: 2ch; height: 1.9em; vertical-align: top; }
+.cs-panel .cs-ind + .cs-ind { box-shadow: inset 1px 0 #2c2c32; }
+.cs-panel .cs-kw { color: #c084fc; }
+.cs-panel .cs-neg { color: #f472b6; }
+.cs-panel .cs-num { color: #fbbf24; }
+.cs-panel .cs-str { color: #86efac; }
+.cs-panel .cs-paren { color: #71717a; font-style: italic; }
+.cs-panel .cs-pun { color: #71717a; }
+.cs-panel .cs-hash { color: #818cf8; }
+.cs-panel .cs-head { color: #fafafa; font-weight: 700; }
