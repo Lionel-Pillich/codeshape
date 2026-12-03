@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>LinkedIn-like test</title>
+<style>
+body{font-family:system-ui;margin:0;background:#f4f2ee;color:#191919}
+header{background:#fff;padding:10px 20px;font-size:14px} header h1{font-size:20px;margin:0}
+.wrap{display:flex;gap:20px;max-width:1000px;margin:20px auto}
+aside{width:220px;background:#fff;padding:12px;border-radius:8px}
+main{flex:1}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:12px}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<body>
+<header><h1>Mitteilungen and everything that happened in your network today</h1><nav>Start Netzwerk Jobs Nachrichten Mitteilungen and more links for navigation</nav></header>
+<div class="wrap">
+<aside><p>Try Premium for free: unlock new features and if eligible, receive a share of revenue.</p></aside>
+<main>
+  <div class="card" id="c1">
+    <p><span class="visually-hidden">Screenreader only: notification from KUSHAL H about a post</span><strong>KUSHAL H</strong> und 42 weitere Personen haben auf einen Beitrag von <strong>Mariam Farhat</strong> reagiert, in dem Sie erwähnt wurden.</p>
+    <div class="snippet clamp" id="snip"><span dir="ltr">10 hours, 1 robot arm, 0 hardware experience. Last Saturday I joined the Physical AI Hackathon in Karlsruhe. It was my first time ever working with real hardware. Until now, everything I built lived on a screen. This time our code had to move something real on the table in front of us, and that felt very different (in the best way). The challenge: teach an SO-101 robot arm a task.</span></div>
+    <button onclick="document.getElementById('snip').classList.remove('clamp')">…mehr</button>
+  </div>
+  <div class="card"><p>Sebastián Ramírez Naredo und 11 weitere Personen haben auf Ihren Beitrag reagiert.</p></div>
+</main></div>
+<script>window.chrome={storage:{sync:{get:(d,cb)=>cb({...d, mode: new URLSearchParams(location.search).get('mode') || 'code'})},onChanged:{addListener(){}}}};</script>
+<link rel="stylesheet" href="../content.css"><script src="../content.js"></script>
+</body>

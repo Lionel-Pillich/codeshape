@@ -1,0 +1,49 @@
+:root {
+  --bg: #ffffff; --fg: #18181b; --muted: #71717a; --line: #e4e4e7; --card: #fafafa;
+  --active: #7c3aed; --kw: #7c3aed; --neg: #db2777; 
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111113; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --card: #18181b;
+    --active: #a78bfa; --kw: #c084fc; --neg: #f472b6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 300px; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, -apple-system, sans-serif; }
+header { display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 8px; }
+.logo { font: 700 13px ui-monospace, Menlo, monospace; color: var(--active); }
+.name { font-weight: 650; font-size: 14px; }
+.hint { margin-left: auto; color: var(--muted); font-size: 11px; }
+.modes { display: flex; flex-direction: column; gap: 6px; padding: 0 10px; }
+.mode {
+  position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%;
+  padding: 10px 12px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 10px;
+}
+.mode:hover { border-color: var(--muted); }
+.mode[aria-checked="true"] { border-color: var(--active); }
+.mode[aria-checked="true"] .title::after { content: " ✓"; color: var(--active); }
+.title { font-weight: 600; }
+.sample { color: var(--muted); font-size: 12px; }
+.sample.code { font: 11.5px/1.6 ui-monospace, Menlo, monospace; color: var(--fg); }
+.sample.code i { font-style: normal; color: var(--muted); opacity: .6; margin-right: 10px; }
+.sample.code s { text-decoration: none; }
+.sample.code em { font-style: normal; color: var(--kw); }
+.sample.code u { text-decoration: none; color: var(--neg); }
+.sample.bionic { color: var(--fg); font-size: 13px; }
+.sample.bionic b { font-weight: 700; }
+
+/* Hover explanation: opens inside the card, so the popup grows instead of clipping it. */
+.tip {
+  display: block; max-height: 0; overflow: hidden; opacity: 0;
+  margin-top: 0; padding-top: 0; border-top: 1px solid transparent;
+  color: var(--fg); font-size: 12px; line-height: 1.5;
+  transition: max-height .25s ease, opacity .2s ease, margin-top .25s ease, padding-top .25s ease, border-color .25s;
+}
+.tip strong { font-weight: 600; }
+.tip em { font-style: normal; color: var(--kw); }
+.tip u { text-decoration: none; color: var(--neg); }
+.mode:hover .tip, .mode:focus-visible .tip {
+  max-height: 320px; opacity: 1; margin-top: 6px; padding-top: 8px; border-color: var(--line);
+  transition-delay: .3s;
+}
+footer { padding: 10px 14px 12px; color: var(--muted); font-size: 11px; }

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>X-like test</title>
+<style>body{font-family:system-ui;max-width:600px;margin:0 auto;color:#0f1419;background:#fff} article{border-bottom:1px solid #eee;padding:12px} [data-testid=tweetText]{font-size:15px;line-height:20px;white-space:pre-wrap}</style>
+<body><main id="tl"></main>
+<script>
+const posts = [
+  'revolutionary reading format for the adhd',
+  'this is already helping me quite a bit\n\npaste in blocks of text, read in code format\n\nhow can i improve it? <a href="https://example.com/x">example.com/codeshape…</a> cc <a href="/nate">@natemcgrady</a>',
+];
+function post(i, text, quote) {
+  return `<article role="article"><div><div><span>User ${i}</span></div>
+    <div data-testid="tweetText" lang="en" dir="auto">${text.replace(/\n/g,'<br>').split('<br>').map(s=>`<span>${s}</span>`).join('<br>')}</div>
+    ${quote ? `<div role="link" tabindex="0"><div><span>Quoted</span></div><div data-testid="tweetText" lang="en" dir="auto"><span>${quote.replace(/<a[^>]*>|<\/a>/g,(m)=>m)}</span></div></div>` : ''}
+    <div role="group"><div role="button"><div><span>Reply to this post and tell everybody what you think about it</span></div></div></div></div></article>`;
+}
+let html = post(0, posts[0], posts[1]);
+for (let i = 1; i < 500; i++) html += post(i, i % 3 ? 'I have ADHD and I noticed that reading large paragraphs of normal text is extremely hard for me, but I can easily read hundreds of lines of code.' : 'short one');
+document.getElementById('tl').innerHTML = html;
+setTimeout(() => document.getElementById('tl').insertAdjacentHTML('afterbegin', post(999, 'Loaded later: this post was added after the page loaded, and it should not be missed.')), 1500);
+</script>
+<script>window.chrome={storage:{sync:{get:(d,cb)=>cb({...d, mode: new URLSearchParams(location.search).get('mode') || 'code'})},onChanged:{addListener(){}}}};</script>
+<link rel="stylesheet" href="../content.css"><script src="../content.js"></script>
+</body>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo">{ }</span>
+    <span class="name">codeshape</span>
+    <span class="hint">Alt+Shift+C cycles</span>
+  </header>
+
+  <div class="modes" role="radiogroup" aria-label="Reading mode">
+    <button class="mode" data-mode="code" role="radio">
+      <span class="title">codeshape</span>
+      <span class="sample code"><i>1</i>Prose reads <s>like</s> code,<br><i>2</i>&nbsp;&nbsp;<em>and</em> you <u>never</u> miss a <u>not</u>.</span>
+      <span class="tip">
+        <strong>Prose in the shape of code.</strong>
+        Every sentence gets its own line, side clauses are indented one level, and the small words that change meaning are colored: connectors like <em>and, but, because</em> in purple, negations like <u>not, never</u> in pink.
+        <br><br>
+        <strong>Why it's easier:</strong> your eyes jump between short lines instead of tracking one long block, the indentation shows how ideas belong together, and you can't skim past the one word that flips a sentence. Many people with ADHD find code easier to scan than paragraphs. This gives prose the same shape.
+      </span>
+    </button>
+
+    <button class="mode" data-mode="bionic" role="radio">
+      <span class="title">Bionic Reading</span>
+      <span class="sample bionic"><b>Bio</b>nic <b>Read</b>ing <b>gui</b>des <b>yo</b>ur <b>ey</b>es <b>thro</b>ugh <b>te</b>xt.</span>
+      <span class="tip">
+        <strong>Bold word starts as fixation points.</strong>
+        The first part of every word is bold. Your eyes land on the bold letters, and your brain fills in the rest of the word from context.
+        <br><br>
+        <strong>Why it's easier:</strong> the bold starts give your eyes a steady rhythm to follow, so it's easier to stay on the line and keep focus, especially when skimming. The page's layout, fonts and links stay exactly as they are. Research on reading speed is mixed, but many readers say it helps them stay focused.
+      </span>
+    </button>
+
+    <button class="mode" data-mode="off" role="radio">
+      <span class="title">Off</span>
+      <span class="sample">Pages look the way their sites made them.</span>
+    </button>
+  </div>
+
+  <footer>Only post and article text is changed, never menus, buttons or ads.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,17 +1,26 @@
-const isOn = async () => (await chrome.storage.sync.get({ enabled: true })).enabled;
+const MODES = ['code', 'bionic', 'off'];
+const BADGE = { code: '{ }', bionic: 'Bi', off: '' };
 
-async function badge(on) {
-  await chrome.action.setBadgeBackgroundColor({ color: '#a855f7' });
-  await chrome.action.setBadgeText({ text: on ? 'ON' : '' });
+const getMode = async () => (await chrome.storage.sync.get({ mode: 'code' })).mode;
+
+async function badge(mode) {
+  await chrome.action.setBadgeBackgroundColor({ color: '#7c3aed' });
+  await chrome.action.setBadgeText({ text: BADGE[mode] ?? '' });
 }
 
-async function toggle() {
-  const on = !(await isOn());
-  await chrome.storage.sync.set({ enabled: on });
-  await badge(on);
-}
+chrome.runtime.onInstalled.addListener(async () => {
+  // Older versions stored an on/off switch.
+  const { enabled } = await chrome.storage.sync.get('enabled');
+  if (enabled === false) await chrome.storage.sync.set({ mode: 'off' });
+  await chrome.storage.sync.remove('enabled');
+  badge(await getMode());
+});
+chrome.runtime.onStartup.addListener(async () => badge(await getMode()));
+chrome.storage.onChanged.addListener((c) => { if (c.mode) badge(c.mode.newValue); });
 
-chrome.runtime.onInstalled.addListener(async () => badge(await isOn()));
-chrome.runtime.onStartup.addListener(async () => badge(await isOn()));
-chrome.action.onClicked.addListener(toggle);
-chrome.commands.onCommand.addListener((cmd) => cmd === 'toggle-codeshape' && toggle());
+// Alt+Shift+C cycles codeshape -> Bionic Reading -> off.
+chrome.commands.onCommand.addListener(async (cmd) => {
+  if (cmd !== 'cycle-mode') return;
+  const next = MODES[(MODES.indexOf(await getMode()) + 1) % MODES.length];
+  await chrome.storage.sync.set({ mode: next });
+});

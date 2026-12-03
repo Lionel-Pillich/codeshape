@@ -1,5 +1,5 @@
 /* Host element: hide its original content but keep it in the DOM, so toggling off restores it exactly. */
-.cs-host {
+[data-cs="code"] {
   font-size: 0 !important;
   line-height: 0 !important;
   list-style: none !important;
@@ -7,16 +7,16 @@
   -webkit-line-clamp: none !important;
   max-height: none !important;
 }
-.cs-host > :not(.cs-panel) { display: none !important; }
-.cs-host::before, .cs-host::after { display: none !important; }
-.cs-host::marker { content: '' !important; }
+[data-cs="code"] > :not(.cs-panel) { display: none !important; }
+[data-cs="code"]::before, [data-cs="code"]::after { display: none !important; }
+[data-cs="code"]::marker { content: '' !important; }
 
 /* The panel blends into the page: it inherits the site's text color and has no background of its own. */
 .cs-panel, .cs-panel * { all: unset; }
 
 .cs-panel {
   /* Accent colors for light pages (dark text). */
-  --cs-kw: #7c3aed; --cs-neg: #db2777; --cs-num: #b45309; --cs-str: #15803d; --cs-hash: #4f46e5;
+  --cs-kw: #7c3aed; --cs-neg: #db2777; --cs-num: #b45309; --cs-str: #15803d; --cs-hash: #4f46e5; --cs-link: #2563eb;
   display: block !important;
   box-sizing: border-box !important;
   max-width: 100% !important;
@@ -32,7 +32,7 @@
   letter-spacing: 0 !important;
 }
 /* Accent colors for dark pages (light text). */
-.cs-panel.cs-on-dark { --cs-kw: #c084fc; --cs-neg: #f472b6; --cs-num: #fbbf24; --cs-str: #86efac; --cs-hash: #818cf8; }
+.cs-panel.cs-on-dark { --cs-kw: #c084fc; --cs-neg: #f472b6; --cs-num: #fbbf24; --cs-str: #86efac; --cs-hash: #818cf8; --cs-link: #60a5fa; }
 
 .cs-panel .cs-line { display: flex; white-space: pre; border-radius: 4px; }
 .cs-panel .cs-line:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
@@ -50,5 +50,10 @@
 .cs-panel .cs-str { color: var(--cs-str); }
 .cs-panel .cs-paren { opacity: 0.55; font-style: italic; }
 .cs-panel .cs-pun { opacity: 0.5; }
+.cs-panel .cs-link { color: var(--cs-link); cursor: pointer; }
+.cs-panel .cs-link:hover { text-decoration: underline; }
 .cs-panel .cs-hash { color: var(--cs-hash); }
 .cs-panel .cs-head { font-weight: 700; }
+
+/* Bionic Reading: bold word starts, everything else stays the site's own. */
+.cs-bio .cs-b { font-weight: 700 !important; }
