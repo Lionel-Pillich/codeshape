@@ -8,6 +8,7 @@
 - negations (*not, never, no, without, …n't*) are **pink**, so you never miss the one word that flips a sentence's meaning
 - numbers are **orange**, quoted text is **green**, parentheticals are dim italics
 - headings become `# Heading`
+- it blends into the page: no panel or background, it keeps the site's own text color and size, and the accent colors adapt to light and dark sites
 
 ![codeshape screenshot](screenshot.png)
 

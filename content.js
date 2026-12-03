@@ -101,7 +101,7 @@
 
   let lineNo = 0;
 
-  function build({ el, text, width }) {
+  function build({ el, text, width, size, dark }) {
     const head = /^H\d$/.test(el.tagName);
     const raw = head ? [{ lvl: 0, text, head: true }] : sentences(text).flatMap(clauses);
     const html = wrap(raw, width).map((l) => {
@@ -112,7 +112,8 @@
       return `<div class="cs-line"><span class="cs-ln">${++lineNo}</span><span class="cs-code">${ind}${body}</span></div>`;
     }).join('');
     const panel = document.createElement('div');
-    panel.className = 'cs-panel';
+    panel.className = dark ? 'cs-panel cs-on-dark' : 'cs-panel';
+    panel.style.setProperty('font-size', size + 'px', 'important');
     panel.innerHTML = html;
     el.prepend(panel);
     el.classList.add('cs-host');
@@ -133,8 +134,13 @@
       const head = /^H\d$/.test(el.tagName);
       const minLen = div ? 40 : 30, minWords = div ? 7 : 5;
       if (head ? text.length < 2 : text.length < minLen || text.split(' ').length < minWords) continue;
-      const width = Math.max(26, Math.min(76, Math.floor(((el.clientWidth || 640) - 70) / 8)));
-      jobs.push({ el, text, width });
+      // Match the site: monospace slightly smaller than its text, accents chosen by its text brightness.
+      const cs = getComputedStyle(el);
+      const size = Math.max(12, Math.min(18, Math.round(parseFloat(cs.fontSize) * 0.88)));
+      const [r, g, b] = (cs.color.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+      const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b > 140; // light text means a dark page
+      const width = Math.max(26, Math.min(76, Math.floor(((el.clientWidth || 640) - size * 4) / (size * 0.6))));
+      jobs.push({ el, text, width, size, dark });
     }
     jobs.forEach(build);
   }

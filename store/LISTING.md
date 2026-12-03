@@ -22,6 +22,7 @@ codeshape reformats the prose on any web page into a code-editor layout, so you 
 • Negations (not, never, no, without) are pink, so you never miss the one word that flips a sentence's meaning
 • Numbers are orange, quoted text is green, parentheticals are dimmed
 • Headings become "# Heading"
+• Blends into every site: keeps the page's own background, text color and size, with accent colors tuned for light and dark mode
 • Works with English and German
 
 Toggle it anywhere with the toolbar icon or Alt+Shift+C. Turning it off restores the page exactly as it was.
