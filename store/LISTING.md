@@ -6,37 +6,46 @@ Upload `store/codeshape.zip` at https://chrome.google.com/webstore/devconsole
 
 **Name:** codeshape
 
-**Summary (max 132 chars):**
-Read posts and articles as code, or with Bionic Reading. Built for ADHD brains. Menus, buttons and ads stay untouched.
+**Summary (max 132 chars, comes from manifest.json):**
+Made for reading with ADHD: turns posts and articles into code-shaped text or Bionic Reading. Menus, buttons and ads stay put.
 
 **Category:** Productivity (alternative: Accessibility)
 
 **Language:** English
 
 **Description:**
-codeshape gives the text you read a shape that's easier to scan. Pick a mode from the toolbar:
+Long paragraphs are hard to read with ADHD. You hold every clause in working memory until the sentence ends, attention slips halfway through a line, and you realize you never took in the middle. Yet many people with ADHD can read hundreds of lines of code without trouble.
+
+codeshape gives the text you read on the web a shape that is easier to follow. It is made for people with ADHD, and for anyone who finds walls of text tiring. Pick one of two reading modes from the toolbar:
 
 CODESHAPE: prose in the shape of code
-• Every sentence becomes a statement on its own line
-• Side clauses step in one level, like nested code
+• Every sentence becomes a statement on its own line, so your eyes always know where to go next
+• Side clauses step in one level, like nested code, so you see how ideas belong together
 • Connectors (and, but, so, because) are purple
 • Negations (not, never, no, without) are pink, so you never miss the one word that flips a sentence's meaning
 • Numbers, quotes, links and @mentions get their own colors
 • Blends into every site, light or dark
 
 BIONIC READING: bold word starts as fixation points
-• The first part of every word is bold, your brain fills in the rest
+• The first part of every word is bold, your eyes land there and your brain fills in the rest
+• Gives your eyes a steady rhythm, which helps many readers stay focused
 • The page's layout, fonts and links stay exactly as they are
 
-Only reading text is changed: posts, articles, comments. Navigation, buttons, sidebars and ads stay as they are, and text a site hides or cuts off is left alone. It stays fast on endless feeds like X and LinkedIn.
+Only what you read is changed: posts, articles, comments and messages. Navigation, buttons, sidebars and ads stay as they are, and text a site hides or cuts off is left alone. It stays fast on endless feeds like X and LinkedIn.
 
-Hover a mode in the popup for a short explanation. Alt+Shift+C cycles the modes.
+Hover a mode in the popup for a short explanation of how it works and why it helps. Alt+Shift+C switches modes.
+
+codeshape is a reading aid, not a medical treatment.
 
 Private by design: codeshape runs entirely in your browser, collects no data and makes no network requests.
 
 Open source: https://github.com/Lionel-Pillich/codeshape
 
-**Screenshot:** store/screenshot-1280x800.png
+**Screenshots (1280x800, upload in this order):**
+1. store/screenshot-both.png (both modes side by side)
+2. store/screenshot-code.png
+3. store/screenshot-bionic.png
+
 **Icon:** icons/128.png
 
 ## Privacy practices tab

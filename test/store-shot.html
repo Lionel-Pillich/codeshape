@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>store screenshot</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:1280px;height:800px;overflow:hidden}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#f5f3ff 0%,#fdf2f8 100%);color:#18181b;padding:40px 48px}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.logo{font:700 26px ui-monospace,Menlo,monospace;color:#7c3aed}
+h1{font-size:30px;margin:0;letter-spacing:-.01em}
+.sub{font-size:17px;color:#52525b;margin:0 0 26px}
+.cols{display:flex;gap:28px;height:600px}
+.col{flex:1;display:flex;flex-direction:column}
+.label{font-weight:650;font-size:16px;margin-bottom:4px}
+.label span{font-weight:400;color:#71717a}
+.why{font-size:13.5px;color:#52525b;margin:0 0 10px;min-height:38px}
+iframe{flex:1;width:100%;border:0;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(76,29,149,.12),0 1px 2px rgba(0,0,0,.06)}
+</style>
+<body>
+<header><span class="logo">{ }</span><h1>codeshape</h1></header>
+<p class="sub" id="sub">Read the web more easily with ADHD. Two reading modes for posts and articles.</p>
+<div class="cols" id="cols"></div>
+<script>
+const view = new URLSearchParams(location.search).get('view') || 'both';
+const modes = {
+  code: ['codeshape', 'Prose in the shape of code', 'One statement per line, side clauses indented, and words like not and never highlighted.'],
+  bionic: ['Bionic Reading', 'Bold word starts', 'Bold fixation points guide your eyes. Layout, fonts and links stay as they are.'],
+};
+const list = view === 'both' ? ['code', 'bionic'] : [view];
+if (view !== 'both') document.getElementById('sub').textContent = modes[view][2];
+document.getElementById('cols').innerHTML = list.map(m => `
+  <div class="col">
+    <div class="label">${modes[m][0]} <span>· ${modes[m][1]}</span></div>
+    ${view === 'both' ? `<p class="why">${modes[m][2]}</p>` : ''}
+    <iframe src="sample.html?mode=${m}"></iframe>
+  </div>`).join('');
+</script>
+</body>

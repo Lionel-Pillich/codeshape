@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "codeshape",
-  "version": "0.3.2",
-  "description": "Read the web in a shape your brain likes: posts and articles as code, or with Bionic Reading. Menus, buttons and ads stay untouched.",
+  "version": "0.3.3",
+  "description": "Made for reading with ADHD: turns posts and articles into code-shaped text or Bionic Reading. Menus, buttons and ads stay put.",
   "permissions": [
     "storage"
   ],
