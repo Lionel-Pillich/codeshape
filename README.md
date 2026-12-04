@@ -47,7 +47,7 @@ Click the toolbar icon and pick a mode. **Alt+Shift+C** cycles codeshape → Bio
 
 One detection engine finds the reading text on a page. Both modes are renderers built on top of it.
 
-**What counts as reading text.** Paragraphs, list items, quotes and text blocks inside the page's content, including the posts on sites like X. Navigation, headers and footers of the site, sidebars, menus, dialogs, buttons, forms and promos are skipped. On X only the text of posts is touched. Known places where people write (X posts, LinkedIn posts, comments and messages) are always formatted, however short. Outside an article, a block has to read like prose (real sentences), so recommendation cards, job titles, "12 mutual connections" and app section headings stay as they are.
+**What counts as reading text.** Paragraphs, list items, quotes and text blocks inside the page's content, including the posts on sites like X. Navigation, headers and footers of the site, sidebars, menus, dialogs, buttons, forms and promos are skipped. On X only the text of posts is touched. Known places where people write (X posts, LinkedIn posts, comments and messages, YouTube comments and video descriptions) are always formatted, however short. Outside an article, a block has to read like prose (real sentences), so recommendation cards, job titles, "12 mutual connections" and app section headings stay as they are.
 
 **Only what you can see.** Text cut off by the site (line clamps, "…see more" previews) is formatted only up to where it is visible, ending in "…". When you expand it, it updates. Text that exists only for screen readers is ignored.
 

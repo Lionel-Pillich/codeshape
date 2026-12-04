@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "codeshape",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Made for reading with ADHD: turns posts and articles into code-shaped text or Bionic Reading. Menus, buttons and ads stay put.",
   "permissions": [
     "storage"

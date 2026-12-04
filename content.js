@@ -258,6 +258,9 @@
     '.update-components-text',              // LinkedIn post text
     '.comments-comment-item__main-content', // LinkedIn comments
     '.comments-comment-item-content-body',  // LinkedIn comments (newer layout)
+    'ytd-comment-view-model #content-text', // YouTube comments
+    'ytd-comment-renderer #content-text',   // YouTube comments (older layout)
+    '#description-inline-expander yt-attributed-string', // YouTube video description
   ].join(',');
   const USER_CHROME = 'nav,aside,[role=navigation],[role=complementary],[role=banner],[role=dialog],[aria-hidden=true]';
 
@@ -271,11 +274,12 @@
 
   function isContent(el) {
     const tag = el.tagName;
-    if (!TEXT_TAGS.has(tag)) return false;
     if (el.closest(SKIP) || el.isContentEditable) return false;
     if (el.matches(SITE_TEXT)) return !el.closest('[aria-hidden=true]');
+    if (!TEXT_TAGS.has(tag)) return false;
     if (el.parentElement && el.parentElement.closest(SITE_TEXT)) return false; // handled as part of that block
-    for (const c of el.children) if (BLOCK_TAGS.has(c.tagName)) return false;
+    // Custom elements (YouTube's ytd-*, yt-*) are components, i.e. separate blocks.
+    for (const c of el.children) if (BLOCK_TAGS.has(c.tagName) || c.tagName.includes('-')) return false;
     if (PROFILE) return el.matches(PROFILE);
     const user = tag === 'DIV' && el.matches(USER_TEXT);
     if (el.closest(user ? USER_CHROME : tag === 'DIV' ? DIV_CHROME : CHROME)) return false;
@@ -301,7 +305,7 @@
     // Text added inside an existing block: re-check that block.
     consider(root.parentElement && root.parentElement.closest(SEL));
     consider(root);
-    for (const el of root.querySelectorAll(SEL)) consider(el);
+    for (const el of root.querySelectorAll(SEL + ',' + SITE_TEXT)) consider(el);
   }
 
   // ---- What a person actually sees ------------------------------------------

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>YouTube-like test</title>
+<style>body{font-family:Roboto,system-ui;margin:0;display:flex;gap:24px;padding:20px} #primary{flex:1} #secondary{width:400px} ytd-compact-video-renderer{display:flex;gap:8px;margin-bottom:12px} yt-formatted-string,yt-attributed-string{display:block}</style>
+<body>
+<div id="primary">
+  <h1><yt-formatted-string>Ich habe eine MrBeast Challenge gewonnen</yt-formatted-string></h1>
+  <div id="description-inline-expander"><div id="info"><span>1.2M views</span> <span>7d ago</span></div>
+    <yt-attributed-string><span>#FlexiSpotDE (werbung) Die besten Angebote des Jahres für die E7-Serie, aber nur solange der Vorrat reicht. https://go.flexispot.de/einHolzkopf</span></yt-attributed-string></div>
+  <ytd-comment-view-model><div id="author">@someone</div><yt-attributed-string id="content-text"><span>Lol</span></yt-attributed-string></ytd-comment-view-model>
+  <ytd-comment-view-model><div id="author">@other</div><yt-attributed-string id="content-text"><span>This was honestly the best video of the year, I did not expect that ending at all.</span></yt-attributed-string></ytd-comment-view-model>
+</div>
+<div id="secondary"><div id="items">
+  <ytd-compact-video-renderer><div class="details"><h3><span id="video-title">Hunger Games In Real Life</span></h3><ytd-channel-name><yt-formatted-string>MrBeast</yt-formatted-string></ytd-channel-name><span>114M views</span> <span>2 weeks ago</span> and some more metadata words to make it long enough for the prose test to trigger if merged</div></ytd-compact-video-renderer>
+  <ytd-compact-video-renderer><div class="details"><h3><span id="video-title">So entsteht SuedLink, eine Stromtrasse für Deutschlands Zukunft</span></h3><ytd-channel-name><yt-formatted-string>Green Life</yt-formatted-string></ytd-channel-name><span>92K views</span> <span>1 year ago</span></div></ytd-compact-video-renderer>
+</div></div>
+<script>window.chrome={storage:{sync:{get:(d,cb)=>cb({...d, mode: new URLSearchParams(location.search).get('mode') || 'code'})},onChanged:{addListener(){}}}};</script>
+<link rel="stylesheet" href="../content.css"><script src="../content.js"></script>
+</body>
